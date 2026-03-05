@@ -1,15 +1,15 @@
 interface ConsistencySquareProps {
-  completed: boolean;
+  finished: boolean;
   started: boolean;
   isToday: boolean;
 }
 
 export function ConsistencySquare({
-  completed,
+  finished,
   started,
   isToday,
 }: ConsistencySquareProps) {
-  if (completed) {
+  if (finished) {
     return <div className="size-5 rounded-md bg-primary" />;
   }
 

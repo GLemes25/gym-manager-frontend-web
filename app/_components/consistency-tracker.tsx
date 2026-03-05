@@ -1,5 +1,5 @@
-import dayjs from "dayjs";
 import type { GetHomeData200ConsistencyByDay } from "@/app/_lib/api/fetch-generated";
+import dayjs from "dayjs";
 import { ConsistencySquare } from "./consistency-square";
 
 const WEEKDAY_SHORT = ["S", "T", "Q", "Q", "S", "S", "D"];
@@ -33,7 +33,7 @@ export function ConsistencyTracker({
         return (
           <div key={dateStr} className="flex flex-col items-center gap-1.5">
             <ConsistencySquare
-              completed={dayData?.workoutDayCompleted ?? false}
+              finished={dayData?.workoutDayCompleted ?? false}
               started={dayData?.workoutDayStarted ?? false}
               isToday={dateStr === todayStr}
             />
