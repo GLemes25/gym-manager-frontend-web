@@ -59,7 +59,7 @@ export default async function WorkoutDayPage({
   const needsOnboarding =
     (homeData.status === 200 && !homeData.data.activeWorkoutPlanId) ||
     (trainData.status === 200 && !trainData.data);
-  // if (needsOnboarding) redirect("/onboarding");
+  if (needsOnboarding) redirect("/onboarding");
 
   if (workoutDayData.status !== 200) redirect("/");
 

@@ -25,6 +25,7 @@ export default async function Home() {
     getUserTrainData(),
   ]);
 
+  console.log(homeData);
   if (homeData.status !== 200) {
     throw new Error("Failed to fetch home data");
   }
@@ -32,7 +33,7 @@ export default async function Home() {
   const needsOnboarding =
     !homeData.data.activeWorkoutPlanId ||
     (trainData.status === 200 && !trainData.data);
-  // if (needsOnboarding) redirect("/onboarding");
+  if (needsOnboarding) redirect("/onboarding");
 
   const { todayWorkoutDay, workoutStreak, consistencyByDay } = homeData.data;
   const userName = session.data.user.name?.split(" ")[0] ?? "";
