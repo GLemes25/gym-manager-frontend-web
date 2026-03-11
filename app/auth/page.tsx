@@ -1,15 +1,17 @@
-"use client";
-
 import { authClient } from "@/app/_lib/auth-client";
 import { Button } from "@/components/ui/button";
+import { headers } from "next/headers";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 
-export default function AuthPage() {
-  const { data: session, isPending } = authClient.useSession();
+export default async function AuthPage() {
+  const session = await authClient.getSession({
+    fetchOptions: {
+      headers: await headers(),
+    },
+  });
 
-  if (isPending) return null;
-  if (session) redirect("/");
+  if (session?.data?.user) redirect("/");
 
   const handleGoogleLogin = async () => {
     console.log("google");
