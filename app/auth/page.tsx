@@ -1,8 +1,8 @@
 import { authClient } from "@/app/_lib/auth-client";
-import { Button } from "@/components/ui/button";
 import { headers } from "next/headers";
 import Image from "next/image";
 import { redirect } from "next/navigation";
+import { GoogleLoginButton } from "./_components/google-login-button";
 
 export default async function AuthPage() {
   const session = await authClient.getSession({
@@ -12,18 +12,6 @@ export default async function AuthPage() {
   });
 
   if (session?.data?.user) redirect("/");
-
-  const handleGoogleLogin = async () => {
-    console.log("google");
-    const { error } = await authClient.signIn.social({
-      provider: "google",
-      callbackURL: `${process.env.NEXT_PUBLIC_BASE_URL}/`,
-    });
-
-    if (error) {
-      console.error(error.message);
-    }
-  };
 
   return (
     <div className="relative flex min-h-svh flex-col bg-black">
@@ -49,19 +37,7 @@ export default async function AuthPage() {
             O app que vai transformar a forma como você treina.
           </h1>
 
-          <Button
-            onClick={handleGoogleLogin}
-            className="h-[38px] rounded-full bg-white px-6 text-black hover:bg-white/90"
-          >
-            <Image
-              src="/google-icon.svg"
-              alt=""
-              width={16}
-              height={16}
-              className="shrink-0"
-            />
-            Fazer login com Google
-          </Button>
+          <GoogleLoginButton />
         </div>
 
         <p className="font-heading text-xs leading-[1.4] text-primary-foreground/70">
